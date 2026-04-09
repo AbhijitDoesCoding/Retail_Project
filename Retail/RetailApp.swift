@@ -1,21 +1,30 @@
 //
-//  RetailApp.swift
-//  Retail
-//
-//  Created by Abhijit Balpande on 09/04/26.
-//
+// RetailApp.swift
+// Retail Store Management System
 
 import SwiftUI
 import SwiftData
 
 @main
 struct RetailApp: App {
+
+    @State private var session = AppSession()
+    private let configuration = AppConfiguration()
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            StoreUser.self,
+            Client.self,
+            AppointmentRecord.self,
+            Product.self,
+            TransferOrder.self,
+            StockAudit.self,
+            SalesTarget.self
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false
+        )
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
@@ -25,7 +34,9 @@ struct RetailApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRootView()
+                .environment(\.appSession, session)
+                .environment(\.appConfiguration, configuration)
         }
         .modelContainer(sharedModelContainer)
     }
